@@ -1,0 +1,15 @@
+# venv
+venv/
+pr3/venv/
+
+# Python
+__pycache__/
+*.pyc
+
+# logs
+*.log
+
+# pytest / coverage (на будущее)
+.pytest_cache/
+htmlcov/
+.coverage
