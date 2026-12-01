@@ -4,7 +4,7 @@ ROOT="$(pwd)/pr3"
 mkdir -p "$ROOT"
 cd "$ROOT"
 
-# ---------- main.py: User Service с CRUD + интеграцией + min_age ----------
+
 cat > main.py <<'PY'
 from datetime import datetime
 from typing import List, Optional
@@ -107,7 +107,7 @@ async def delete_user(user_id: int):
     return {"message": f"User {user_id} deleted successfully"}
 PY
 
-# ---------- notify_service.py ----------
+
 cat > notify_service.py <<'PY'
 from fastapi import FastAPI
 from pydantic import BaseModel
@@ -127,13 +127,13 @@ async def send_notification(notification: Notification):
     return {"status": "sent", "notification": notification.model_dump()}
 PY
 
-# ---------- venv + зависимости ----------
+
 python -m venv venv
 # shellcheck disable=SC1091
 source venv/Scripts/activate   # Windows Git Bash: source venv/Scripts/activate
 python -m pip install -q fastapi uvicorn httpx
 
-# ---------- запуск сервисов ----------
+
 PYTHONUNBUFFERED=1 python -u -m uvicorn main:app --port 8000 --log-level info >us.log 2>&1 &
 US_PID=$!
 PYTHONUNBUFFERED=1 python -u -m uvicorn notify_service:app --port 8001 --log-level info >ns.log 2>&1 &
